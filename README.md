@@ -46,6 +46,7 @@ Users can upload a room image, manually select wall areas, apply different paint
 - MongoDB Atlas
 
 ### Deployment
+
 - Vercel (Frontend)
 - Render (Backend)
 
@@ -148,6 +149,7 @@ The admin dashboard provides:
 
 ## Screenshots
 
+
 ### 1. Home Page
 
 ![Home Page](Screenshot%202026-12-27%20183159.png)
@@ -167,6 +169,7 @@ The admin dashboard provides:
 ### 5. Saved Projects
 
 ![Saved Projects](Screenshot%202026-12-27%20183313.png)
+
 
 ## Future Enhancements
 
@@ -189,3 +192,4 @@ The admin dashboard provides:
 ---
 
 If you like this project, feel free to explore the repository and live demo!
+

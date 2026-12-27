@@ -32,8 +32,11 @@ app.use(helmet());
 // CORS CONFIGURATION
 const allowedOrigins = [
   "http://localhost:4200",
+  "https://smart-wall-paint-visualizer-hazel.vercel.app",
   process.env.CLIENT_URL
 ].filter(Boolean);
+
+console.log("Allowed CORS origins:", allowedOrigins);
 
 app.use(
   cors({
@@ -42,10 +45,12 @@ app.use(
         return callback(null, true);
       }
 
+      console.error("Blocked CORS origin:", origin);
       return callback(new Error("Not allowed by CORS"));
     },
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type", "Authorization"]
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true
   })
 );
 
