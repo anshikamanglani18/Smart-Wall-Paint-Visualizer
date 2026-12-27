@@ -17,7 +17,7 @@ export interface ProjectData {
 })
 export class ProjectService {
 
-  private apiUrl = 'http://localhost:5000/api/projects';
+  private apiUrl = 'https://colornest-backend-a111.onrender.com/api/projects';
 
   constructor(private http: HttpClient) {}
 
@@ -29,7 +29,6 @@ export class ProjectService {
     });
   }
 
-  // Save project in MongoDB
   saveProject(data: ProjectData): Observable<any> {
     return this.http.post(
       this.apiUrl,
@@ -38,7 +37,6 @@ export class ProjectService {
     );
   }
 
-  // Get all saved projects
   getProjects(): Observable<any> {
     return this.http.get(
       this.apiUrl,
@@ -46,7 +44,6 @@ export class ProjectService {
     );
   }
 
-  // Delete a saved project
   deleteProject(id: string): Observable<any> {
     return this.http.delete(
       `${this.apiUrl}/${id}`,
