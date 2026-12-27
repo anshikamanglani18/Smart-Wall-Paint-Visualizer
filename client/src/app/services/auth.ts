@@ -50,9 +50,7 @@ export interface AdminStatsResponse {
   };
 }
 
-// =====================================
 // PAINT COLOR INTERFACES
-// =====================================
 
 export interface PaintColor {
   _id: string;
@@ -89,9 +87,7 @@ export interface ColorResponse {
   color?: PaintColor;
 }
 
-// =====================================
 // PATTERN INTERFACES
-// =====================================
 
 export interface Pattern {
   _id: string;
@@ -124,9 +120,7 @@ export interface PatternResponse {
   pattern?: Pattern;
 }
 
-// =====================================
 // SAVED PROJECT INTERFACES
-// =====================================
 
 export interface AdminProject {
   _id: string;
@@ -161,18 +155,16 @@ export interface ProjectResponse {
   message: string;
 }
 
-// =====================================
 // AUTH SERVICE
-// =====================================
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
 
-  private apiUrl = 'http://localhost:5000/api/auth';
-  private adminApiUrl = 'http://localhost:5000/api/admin';
-  private patternApiUrl = 'http://localhost:5000/api/patterns';
+  private apiUrl = 'https://colornest-backend-a111.onrender.com/api/auth';
+  private adminApiUrl = 'https://colornest-backend-a111.onrender.com/api/admin';
+  private patternApiUrl = 'https://colornest-backend-a111.onrender.com/api/patterns';
 
   constructor(private http: HttpClient) {}
 
@@ -184,9 +176,7 @@ export class AuthService {
     });
   }
 
-  // =====================================
   // AUTH APIs
-  // =====================================
 
   register(data: RegisterData): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(
@@ -202,9 +192,7 @@ export class AuthService {
     );
   }
 
-  // =====================================
   // USER PATTERN API
-  // =====================================
 
   getPatterns(): Observable<PatternsResponse> {
     return this.http.get<PatternsResponse>(
@@ -213,9 +201,7 @@ export class AuthService {
     );
   }
 
-  // =====================================
   // ADMIN DASHBOARD APIs
-  // =====================================
 
   getAdminStats(): Observable<AdminStatsResponse> {
     return this.http.get<AdminStatsResponse>(
@@ -231,9 +217,7 @@ export class AuthService {
     );
   }
 
-  // =====================================
   // PAINT COLOR APIs
-  // =====================================
 
   getAdminColors(): Observable<ColorsResponse> {
     return this.http.get<ColorsResponse>(
@@ -265,9 +249,7 @@ export class AuthService {
     );
   }
 
-  // =====================================
   // ADMIN PATTERN APIs
-  // =====================================
 
   getAdminPatterns(): Observable<PatternsResponse> {
     return this.http.get<PatternsResponse>(
@@ -299,9 +281,7 @@ export class AuthService {
     );
   }
 
-  // =====================================
   // SAVED PROJECT APIs
-  // =====================================
 
   getAdminProjects(): Observable<AdminProjectsResponse> {
     return this.http.get<AdminProjectsResponse>(
