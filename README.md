@@ -1,9 +1,14 @@
-
 # ColorNest – Smart Wall Paint Visualizer
 
 ColorNest is a MEAN stack-based web application that allows users to visualize different paint colors on their room walls before actually painting them.
 
-Users can upload a room image, manually select wall areas, apply different paint colors, adjust opacity, preview the result, and save their painting projects.
+Users can upload a room image, manually select wall areas, apply different paint colors, adjust opacity, preview the results, and save their painting projects.
+
+## Live Demo
+
+**Live Website:** https://smart-wall-paint-visualizer-hazel.vercel.app/
+
+**GitHub Repository:** https://github.com/anshikamanglani18/Smart-Wall-Paint-Visualizer
 
 ## Features
 
@@ -25,28 +30,29 @@ Users can upload a room image, manually select wall areas, apply different paint
 ## Technologies Used
 
 ### Frontend
-
 - Angular
 - TypeScript
 - HTML5
 - CSS3
 
 ### Backend
-
 - Node.js
 - Express.js
 - REST APIs
 - JWT Authentication
 
 ### Database
-
 - MongoDB
 - MongoDB Atlas
+
+### Deployment
+- Vercel (Frontend)
+- Render (Backend)
 
 ## Project Structure
 
 ```text
-smart-wall-paint-visualizer/
+Smart-Wall-Paint-Visualizer/
 │
 ├── client/
 │   ├── public/
@@ -62,7 +68,12 @@ smart-wall-paint-visualizer/
 │   ├── server.js
 │   └── package.json
 │
-└── README.md
+├── README.md
+├── Screenshot 2026-12-27 183159.png
+├── Screenshot 2026-12-27 183211.png
+├── Screenshot 2026-12-27 183232.png
+├── Screenshot 2026-12-27 183252.png
+└── Screenshot 2026-12-27 183313.png
 ```
 
 ## Installation and Setup
@@ -70,13 +81,14 @@ smart-wall-paint-visualizer/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/anshikamanglani18/Smart-Wall-Paint-Visualizer.git
+cd Smart-Wall-Paint-Visualizer
 ```
 
 ### 2. Setup Frontend
 
 ```bash
-cd smart-wall-paint-visualizer/client
+cd client
 npm install
 npm start
 ```
@@ -87,21 +99,21 @@ http://localhost:4200
 
 ### 3. Setup Backend
 
-Open another terminal:
+Open another terminal from the project root directory.
 
 ```bash
-cd smart-wall-paint-visualizer/server
+cd server
 npm install
 npm start
 ```
 
-Backend runs on:
+Backend runs at:
 
 http://localhost:5000
 
 ### 4. Environment Variables
 
-Create a `.env` file inside the server folder.
+Create a `.env` file inside the `server` folder.
 
 Add your own configuration:
 
@@ -120,7 +132,7 @@ Never upload your actual `.env` file or database credentials to GitHub.
 3. Upload a room image.
 4. Select the wall area manually.
 5. Choose a paint color.
-6. Adjust the opacity.
+6. Adjust the paint opacity.
 7. Preview the painted wall.
 8. Save or download your project.
 
@@ -133,6 +145,28 @@ The admin dashboard provides:
 - Paint Color Management
 - Pattern Management
 - Project Management
+
+## Screenshots
+
+### 1. Home Page
+
+![Home Page](Screenshot%202026-12-27%20183159.png)
+
+### 2. Wall Paint Visualization
+
+![Wall Paint Visualization](Screenshot%202026-12-27%20183211.png)
+
+### 3. Login and Registration
+
+![Login and Registration](Screenshot%202026-12-27%20183232.png)
+
+### 4. Admin Dashboard
+
+![Admin Dashboard](Screenshot%202026-12-27%20183252.png)
+
+### 5. Saved Projects
+
+![Saved Projects](Screenshot%202026-12-27%20183313.png)
 
 ## Future Enhancements
 
@@ -151,3 +185,7 @@ The admin dashboard provides:
 **Purpose:** Smart Interior Paint Visualization
 
 **Developer:** Anshika Manglani
+
+---
+
+If you like this project, feel free to explore the repository and live demo!
