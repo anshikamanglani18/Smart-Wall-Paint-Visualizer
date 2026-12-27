@@ -1,0 +1,61 @@
+
+<div class="saved-container">
+
+  <div class="page-header">
+    <div>
+      <h1>My Saved Designs</h1>
+      <p>All your saved room painting projects in one place.</p>
+    </div>
+
+    <a routerLink="/" class="back-btn">Back to Home</a>
+  </div>
+
+  <div *ngIf="loading" class="message">
+    Loading your designs...
+  </div>
+
+  <div *ngIf="!loading && message" class="message">
+    {{ message }}
+  </div>
+
+  <div *ngIf="!loading && projects.length === 0" class="empty-state">
+    <h2>No Saved Designs Yet</h2>
+    <p>Your saved room designs will appear here.</p>
+    <a routerLink="/" class="back-btn">Create Your First Design</a>
+  </div>
+
+  <div class="design-grid" *ngIf="!loading && projects.length > 0">
+
+    <div class="design-card" *ngFor="let project of projects">
+
+      <img
+        [src]="project.paintedImage || project.imagePreview"
+        alt="Saved room design"
+      />
+
+      <div class="design-info">
+        <h3>{{ project.projectName || 'My Room Design' }}</h3>
+
+        <p>
+          Paint Color:
+          <span
+            class="color-box"
+            [style.background]="project.activeColor">
+          </span>
+          {{ project.activeColor }}
+        </p>
+
+        <p>Opacity: {{ project.opacity }}</p>
+
+        <button
+          class="delete-btn"
+          (click)="deleteDesign(project._id)">
+          Delete Design
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

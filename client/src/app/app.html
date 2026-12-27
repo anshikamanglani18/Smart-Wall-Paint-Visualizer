@@ -1,0 +1,879 @@
+
+<div class="app-shell">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a class="brand" routerLink="/">
+      <span class="brand-icon">✦</span>
+      <span>ColorNest</span>
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/" fragment="visualizer">Visualizer</a>
+      <a routerLink="/" fragment="how-it-works">How it works</a>
+      <a routerLink="/" fragment="saved-projects">My Projects</a>
+     <a routerLink="/how-to-use">How to Use</a>
+    </nav>
+
+    <div class="nav-actions">
+      <ng-container *ngIf="currentUser; else guestActions">
+        <span class="welcome-user">Hi, {{ currentUser.name }}</span>
+        <a class="nav-login" routerLink="/profile">My Profile</a>
+        <button class="nav-login" type="button" (click)="logout()">Logout</button>
+      </ng-container>
+
+      <ng-template #guestActions>
+        <a class="nav-login" routerLink="/login">Login</a>
+        <a class="nav-register" routerLink="/register">Get Started</a>
+      </ng-template>
+
+      <button class="nav-button" type="button" (click)="loadProject()">Load Project</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">YOUR SPACE, YOUR COLORS</span>
+        <h1>Give your walls a <span>new life.</span></h1>
+        <p>
+          Try beautiful paint colours and patterns on your own room photo
+          before you pick up a paintbrush.
+        </p>
+        <a class="primary-button hero-button" href="#visualizer">
+          Start Visualizing <span>↗</span>
+        </a>
+        <div class="hero-notes">
+          <span>✓ Easy to use</span>
+          <span>✓ Try different shades</span>
+          <span>✓ Download your preview</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="art-label">
+          <span class="art-dot"></span>
+          YOUR NEXT FAVOURITE SPACE
+        </div>
+
+        <div class="room-illustration">
+          <div class="illustration-wall">
+            <div class="wall-art"></div>
+            <div class="wall-window">
+              <div class="window-pane"></div>
+            </div>
+            <div class="plant">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="illustration-floor"></div>
+          <div class="rug"></div>
+          <div class="sofa">
+            <div class="sofa-back"></div>
+            <div class="sofa-seat"></div>
+            <div class="sofa-arm sofa-arm-left"></div>
+            <div class="sofa-arm sofa-arm-right"></div>
+            <div class="sofa-leg sofa-leg-left"></div>
+            <div class="sofa-leg sofa-leg-right"></div>
+          </div>
+          <div class="side-table">
+            <div class="table-top"></div>
+            <div class="table-leg"></div>
+          </div>
+        </div>
+
+        <div class="floating-note">
+          <span class="note-swatch"></span>
+          <div>
+            <strong>A little colour,</strong>
+            <small>a whole new feeling.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="steps-section" id="how-it-works">
+      <div class="section-heading">
+        <span class="eyebrow">THREE SIMPLE STEPS</span>
+        <h2>Your room. Your vision.</h2>
+        <p>Bring your paint ideas to life in just a few steps.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-number">01</span>
+          <div class="step-icon">▧</div>
+          <h3>Upload your room</h3>
+          <p>Choose a clear photo of the room you want to transform.</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-number">02</span>
+          <div class="step-icon">⌖</div>
+          <h3>Select your wall</h3>
+          <p>Click the wall corners to mark the area you want to paint.</p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-number">03</span>
+          <div class="step-icon">◉</div>
+          <h3>Explore colours & patterns</h3>
+          <p>Try shades, select patterns and adjust transparency.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- VISUALIZER -->
+    <section class="visualizer-section" id="visualizer">
+
+      <div class="visualizer-heading">
+        <div>
+          <span class="eyebrow">THE COLOUR STUDIO</span>
+          <h2>Design your space</h2>
+          <p>Upload a room photo and start experimenting.</p>
+        </div>
+        <span class="studio-badge">✦ Your creative space</span>
+      </div>
+
+      <div class="visualizer-layout">
+
+        <!-- ROOM EDITOR -->
+        <section class="editor-panel">
+
+          <div class="panel-heading">
+            <div>
+              <h3>Your room preview</h3>
+              <p>Mark the corners of the wall you want to paint.</p>
+            </div>
+            <span class="step-pill">STEP 1</span>
+          </div>
+
+          <!-- UPLOAD -->
+          <div class="upload-area" *ngIf="!imagePreview">
+            <div class="upload-icon">↑</div>
+            <h3>Bring your room into ColorNest</h3>
+            <p>Choose a JPG, PNG or WebP image up to 10 MB.</p>
+
+            <label class="primary-button upload-button" for="room-upload">
+              Upload room photo
+            </label>
+
+            <input
+              id="room-upload"
+              class="file-input"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              (change)="onFileSelected($event)"
+            />
+
+            <span class="upload-hint">
+              Your photo stays in this browser for this prototype.
+            </span>
+          </div>
+
+          <!-- ROOM WORKSPACE -->
+          <div class="room-workspace" *ngIf="imagePreview">
+
+            <div class="editor-toolbar">
+              <span class="image-status">
+                <span class="status-dot"></span>
+                Room photo loaded
+              </span>
+
+              <label class="text-button" for="room-upload-new">Change photo</label>
+
+              <input
+                id="room-upload-new"
+                class="file-input"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                (change)="onFileSelected($event)"
+              />
+            </div>
+
+            <div class="wall-editor">
+
+              <img
+                class="room-preview-image"
+                [src]="imagePreview"
+                alt="Uploaded room preview"
+              />
+
+              <svg
+                class="wall-overlay"
+                viewBox="0 0 1000 1000"
+                preserveAspectRatio="none"
+                role="img"
+                aria-label="Click wall corners to select painting area"
+                (click)="addWallPoint($event)"
+              >
+
+                <defs>
+                  <pattern
+                    *ngIf="selectedPattern?.imageUrl"
+                    id="wallPatternPreview"
+                    patternUnits="userSpaceOnUse"
+                    width="100"
+                    height="100"
+                  >
+                    <image
+                      [attr.href]="selectedPattern?.imageUrl"
+                      width="100"
+                      height="100"
+                    />
+                  </pattern>
+
+                  <clipPath id="dualToneWallClip">
+                    <polygon [attr.points]="polygonPoints"></polygon>
+                  </clipPath>
+                </defs>
+
+                <!-- PRIMARY WALL COLOUR -->
+                <polygon
+                  *ngIf="wallPoints.length >= 3"
+                  [attr.points]="polygonPoints"
+                  [attr.fill]="activeColor"
+                  [attr.fill-opacity]="opacity"
+                  stroke="#ffffff"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                ></polygon>
+
+                <!-- SECOND COLOUR -->
+<rect
+  *ngIf="isDualTone && wallPoints.length >= 3"
+  [attr.x]="splitDirection === 'vertical'
+    ? wallMinX + (wallMaxX - wallMinX) * splitPosition / 100
+    : 0"
+  [attr.y]="splitDirection === 'horizontal'
+    ? wallMinY + (wallMaxY - wallMinY) * splitPosition / 100
+    : 0"
+  [attr.width]="splitDirection === 'vertical'
+    ? 1000 - (wallMinX + (wallMaxX - wallMinX) * splitPosition / 100)
+    : 1000"
+  [attr.height]="splitDirection === 'horizontal'
+    ? 1000 - (wallMinY + (wallMaxY - wallMinY) * splitPosition / 100)
+    : 1000"
+  [attr.fill]="secondColor"
+  [attr.fill-opacity]="opacity"
+  clip-path="url(#dualToneWallClip)"
+></rect>
+
+                <!-- PATTERN OVERLAY -->
+                <polygon
+                  *ngIf="selectedPattern && wallPoints.length >= 3"
+                  [attr.points]="polygonPoints"
+                  fill="url(#wallPatternPreview)"
+                  [attr.fill-opacity]="opacity"
+                  stroke="none"
+                ></polygon>
+
+                <!-- WALL CORNER POINTS -->
+                <ng-container *ngFor="let point of wallPoints; let i = index">
+                  <circle
+                    [attr.cx]="point.x"
+                    [attr.cy]="point.y"
+                    r="10"
+                    fill="#ffffff"
+                    stroke="#263d32"
+                    stroke-width="4"
+                  ></circle>
+
+                  <text
+                    [attr.x]="point.x"
+                    [attr.y]="point.y - 17"
+                    text-anchor="middle"
+                    fill="#ffffff"
+                    stroke="#263d32"
+                    stroke-width="1"
+                    paint-order="stroke"
+                    font-size="24"
+                    font-weight="bold"
+                  >{{ i + 1 }}</text>
+                </ng-container>
+
+              </svg>
+
+              <div class="selection-hint" *ngIf="!wallSelected">
+                Click on each corner of your wall
+              </div>
+
+              <div class="selection-complete" *ngIf="wallSelected">
+                ✓ Wall selected
+              </div>
+            </div>
+
+            <div class="selection-info">
+              <span>{{ wallPoints.length }} corner(s) selected</span>
+              <span *ngIf="!wallSelected">Select at least 3 corners</span>
+              <span *ngIf="wallSelected">Ready to preview</span>
+            </div>
+
+            <div class="editor-actions">
+              <button
+                class="secondary-button"
+                type="button"
+                (click)="clearWallSelection()"
+                [disabled]="wallPoints.length === 0"
+              >
+                Clear selection
+              </button>
+
+              <button
+                class="secondary-button"
+                type="button"
+                (click)="finishWallSelection()"
+                [disabled]="wallPoints.length < 3"
+              >
+                Finish selection
+              </button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- PAINT SETTINGS -->
+        <aside class="controls-panel">
+
+          <div class="panel-heading">
+            <div>
+              <h3>Paint settings</h3>
+              <p>Find a shade and pattern that feels like you.</p>
+            </div>
+            <span class="step-pill">STEP 2</span>
+          </div>
+
+          <!-- PRIMARY SELECTED COLOR -->
+          <div class="selected-color-card">
+            <div
+              class="selected-color-swatch"
+              [style.background]="activeColor"
+            ></div>
+
+            <div class="selected-color-details">
+              <span>PRIMARY SHADE</span>
+              <strong>{{ activeColor }}</strong>
+            </div>
+            <span class="colour-check">✓</span>
+          </div>
+
+          <!-- PRIMARY COLOR PALETTE -->
+          <div class="palette-heading">
+            <h4>Explore the palette</h4>
+            <span>{{ colors.length }} shades</span>
+          </div>
+
+          <div class="color-grid">
+            <button
+              *ngFor="let color of colors"
+              class="color-option"
+              type="button"
+              [style.background]="color.hex"
+              [class.active]="activeColor === color.hex"
+              [attr.aria-label]="color.name"
+              [attr.title]="color.name"
+              (click)="selectColor(color.hex)"
+            >
+              <span *ngIf="activeColor === color.hex">✓</span>
+            </button>
+          </div>
+
+          <div class="shade-name-list">
+            <span *ngFor="let color of colors">
+              <button
+                type="button"
+                [class.active-shade-name]="activeColor === color.hex"
+                (click)="selectColor(color.hex)"
+              >
+                {{ color.name }}
+              </button>
+            </span>
+          </div>
+
+          <!-- DUAL TONE SETTINGS -->
+          <div class="dual-tone-panel">
+
+            <div class="palette-heading">
+              <h4>Dual-Tone Wall</h4>
+              <span>Two shades</span>
+            </div>
+
+            <p class="pattern-description">
+              Combine two colours on one wall to create a stylish look.
+            </p>
+
+            <button
+              class="secondary-button dual-tone-toggle"
+              type="button"
+              (click)="toggleDualTone()"
+              [attr.aria-pressed]="isDualTone"
+            >
+              {{ isDualTone ? '✓ Dual-Tone Enabled' : '+ Enable Dual-Tone' }}
+            </button>
+
+            <div *ngIf="isDualTone" class="dual-tone-options">
+
+              <div class="selected-color-card">
+                <div
+                  class="selected-color-swatch"
+                  [style.background]="secondColor"
+                ></div>
+
+                <div class="selected-color-details">
+                  <span>SECONDARY SHADE</span>
+                  <strong>{{ secondColor }}</strong>
+                </div>
+                <span class="colour-check">✓</span>
+              </div>
+
+              <div class="palette-heading">
+                <h4>Choose second colour</h4>
+                <span>{{ colors.length }} shades</span>
+              </div>
+
+              <div class="color-grid">
+                <button
+                  *ngFor="let color of colors"
+                  class="color-option"
+                  type="button"
+                  [style.background]="color.hex"
+                  [class.active]="secondColor === color.hex"
+                  [attr.aria-label]="'Second colour ' + color.name"
+                  [attr.title]="color.name"
+                  (click)="selectSecondColor(color.hex)"
+                >
+                  <span *ngIf="secondColor === color.hex">✓</span>
+                </button>
+              </div>
+
+              <div class="shade-name-list">
+                <span *ngFor="let color of colors">
+                  <button
+                    type="button"
+                    [class.active-shade-name]="secondColor === color.hex"
+                    (click)="selectSecondColor(color.hex)"
+                  >
+                    {{ color.name }}
+                  </button>
+                </span>
+              </div>
+
+              <!-- SPLIT DIRECTION -->
+              <div class="split-direction-control">
+                <h4>Split direction</h4>
+
+                <div class="editor-actions">
+                  <button
+                    class="secondary-button"
+                    type="button"
+                    [class.active]="splitDirection === 'horizontal'"
+                    (click)="changeSplitDirection('horizontal')"
+                  >
+                    Horizontal
+                  </button>
+
+                  <button
+                    class="secondary-button"
+                    type="button"
+                    [class.active]="splitDirection === 'vertical'"
+                    (click)="changeSplitDirection('vertical')"
+                  >
+                    Vertical
+                  </button>
+                </div>
+              </div>
+
+              <!-- SPLIT POSITION -->
+              <div class="opacity-control">
+                <div class="opacity-label">
+                  <label for="split-position">Colour split position</label>
+                  <strong>{{ splitPosition }}%</strong>
+                </div>
+
+                <input
+                  id="split-position"
+                  class="opacity-slider"
+                  type="range"
+                  min="10"
+                  max="90"
+                  step="1"
+                  [value]="splitPosition"
+                  (input)="updateSplitPosition($event)"
+                />
+
+                <div class="slider-labels">
+                  <span>First colour</span>
+                  <span>Second colour</span>
+                </div>
+              </div>
+
+              <p class="pattern-description">
+                The second shade appears below the split in horizontal mode
+                or on the right in vertical mode.
+              </p>
+
+            </div>
+          </div>
+
+          <!-- PATTERN GALLERY -->
+          <div class="pattern-gallery">
+
+            <div class="palette-heading">
+              <h4>Explore Wall Patterns</h4>
+              <span>{{ patterns.length }} designs</span>
+            </div>
+
+            <p class="pattern-description">
+              Choose a beautiful design for your wall.
+            </p>
+
+            <div *ngIf="isLoadingPatterns" class="pattern-message">
+              Loading patterns...
+            </div>
+
+            <div
+              *ngIf="!isLoadingPatterns && patterns.length === 0"
+              class="pattern-message"
+            >
+              No patterns available yet.
+            </div>
+
+            <div class="pattern-grid" *ngIf="patterns.length > 0">
+              <button
+                *ngFor="let pattern of patterns"
+                type="button"
+                class="pattern-card"
+                [class.active-pattern]="selectedPattern?._id === pattern._id"
+                (click)="selectPattern(pattern)"
+              >
+                <img [src]="pattern.imageUrl" [alt]="pattern.name" />
+                <span class="pattern-name">{{ pattern.name }}</span>
+                <small>{{ pattern.category }}</small>
+
+                <span
+                  class="pattern-selected"
+                  *ngIf="selectedPattern?._id === pattern._id"
+                >
+                  ✓ Selected
+                </span>
+              </button>
+            </div>
+
+            <div class="selected-pattern-info" *ngIf="selectedPattern">
+              <span>Selected design:</span>
+              <strong>{{ selectedPattern.name }}</strong>
+            </div>
+
+            <!-- REMOVE SELECTED PATTERN -->
+            <button
+              *ngIf="selectedPattern"
+              class="secondary-button remove-pattern-button"
+              type="button"
+              (click)="removePattern()"
+            >
+              ✕ Remove Pattern
+            </button>
+
+          </div>
+
+          <!-- OPACITY -->
+          <div class="opacity-control">
+            <div class="opacity-label">
+              <label for="paint-opacity">Paint transparency</label>
+              <strong>{{ opacity * 100 | number:'1.0-0' }}%</strong>
+            </div>
+
+            <input
+              id="paint-opacity"
+              class="opacity-slider"
+              type="range"
+              min="0.1"
+              max="1"
+              step="0.05"
+              [value]="opacity"
+              (input)="updateOpacity($event)"
+            />
+
+            <div class="slider-labels">
+              <span>More transparent</span>
+              <span>More solid</span>
+            </div>
+          </div>
+
+          <div class="controls-note">
+            <span>✦</span>
+            <p>
+              For the best preview, click around the wall edges rather than
+              the furniture or windows.
+            </p>
+          </div>
+
+          <button
+            class="primary-button apply-button"
+            type="button"
+            (click)="applyPaint()"
+            [disabled]="!canPaint || isApplyingPaint"
+          >
+            {{ isApplyingPaint ? 'Applying...' : 'Apply Design' }}
+            <span>↗</span>
+          </button>
+
+          <p class="apply-help" *ngIf="!imagePreview">
+            Upload a room photo to begin.
+          </p>
+
+          <p
+            class="apply-help"
+            *ngIf="imagePreview && wallPoints.length < 3"
+          >
+            Select at least three wall corners to continue.
+          </p>
+
+          <p
+            class="apply-help"
+            *ngIf="imagePreview && wallPoints.length >= 3 && !wallSelected"
+          >
+            Finish your wall selection to enable the preview.
+          </p>
+
+        </aside>
+      </div>
+
+      <!-- BEFORE AND AFTER -->
+      <section class="comparison-section" *ngIf="imagePreview">
+
+        <div class="section-heading">
+          <span class="eyebrow">SEE THE TRANSFORMATION</span>
+          <h2>Before &amp; After</h2>
+          <p>Compare your original room with your new design.</p>
+        </div>
+
+        <div class="comparison-grid">
+
+          <div class="comparison-card">
+            <div class="comparison-label">
+              <span class="comparison-dot before-dot"></span>
+              <h3>Before</h3>
+            </div>
+
+            <img [src]="imagePreview" alt="Original room before painting" />
+            <p>Your original room photo</p>
+          </div>
+
+          <div class="comparison-card">
+            <div class="comparison-label">
+              <span class="comparison-dot after-dot"></span>
+              <h3>After</h3>
+            </div>
+
+            <img
+              *ngIf="paintedImagePreview; else noPaintPreview"
+              [src]="paintedImagePreview"
+              alt="Room after applying selected colour and pattern"
+            />
+
+            <ng-template #noPaintPreview>
+              <div class="comparison-placeholder">
+                <span>✦</span>
+                <h3>Your new design will appear here</h3>
+                <p>
+                  Select a wall, choose a colour or pattern and click
+                  Apply Design.
+                </p>
+              </div>
+            </ng-template>
+
+            <p>
+              Your room with selected
+              {{ selectedPattern ? 'pattern and colour' : (isDualTone ? 'dual-tone colours' : 'paint colour') }}
+            </p>
+          </div>
+
+        </div>
+
+        <p class="comparison-disclaimer">
+          Note: Actual paint appearance may vary depending on room
+          lighting, wall texture and screen calibration.
+        </p>
+      </section>
+
+      <!-- FEEDBACK -->
+      <div
+        class="feedback-message"
+        *ngIf="message"
+        [class.success-message]="messageType === 'success'"
+        [class.error-message]="messageType === 'error'"
+        [class.info-message]="messageType === 'info'"
+        role="status"
+      >
+        <span>
+          {{ messageType === 'success' ? '✓' : messageType === 'error' ? '!' : 'i' }}
+        </span>
+        {{ message }}
+      </div>
+
+      <!-- PROJECT ACTIONS -->
+      <div class="project-actions">
+        <div>
+          <h3>Love your new look?</h3>
+          <p>Save your work or download your painted preview.</p>
+          <small *ngIf="savedAt">
+            Last saved: {{ savedAt | date:'medium' }}
+          </small>
+        </div>
+
+        <div class="project-action-buttons">
+          <button
+            class="secondary-button"
+            type="button"
+            (click)="saveProject()"
+            [disabled]="!imagePreview || isSavingProject"
+          >
+            {{ isSavingProject ? 'Saving...' : '♧ Save project' }}
+          </button>
+
+          <button
+            class="primary-button"
+            type="button"
+            (click)="downloadImage()"
+            [disabled]="!canPaint"
+          >
+            ↓ Download image
+          </button>
+
+          <button
+            class="secondary-button"
+            type="button"
+            (click)="resetProject()"
+          >
+            New project
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- MY SAVED PROJECTS -->
+    <section class="saved-projects-section" id="saved-projects">
+
+      <div class="section-heading">
+        <span class="eyebrow">YOUR WORKSPACE</span>
+        <h2>My Saved Projects</h2>
+        <p>View, load and manage all your saved room designs.</p>
+      </div>
+
+      <div class="saved-projects-toolbar" *ngIf="currentUser">
+        <span>{{ savedProjects.length }} saved project(s)</span>
+
+        <button
+          class="secondary-button"
+          type="button"
+          (click)="loadSavedProjects()"
+        >
+          ↻ Refresh Projects
+        </button>
+      </div>
+
+      <div class="saved-projects-empty" *ngIf="!currentUser">
+        <div class="empty-icon">✦</div>
+        <h3>Login to view your projects</h3>
+        <p>Sign in to access your saved room designs.</p>
+        <a class="primary-button" routerLink="/login">Login</a>
+      </div>
+
+      <div
+        class="saved-projects-empty"
+        *ngIf="currentUser && savedProjects.length === 0"
+      >
+        <div class="empty-icon">✦</div>
+        <h3>No saved projects yet</h3>
+        <p>
+          Your saved room designs will appear here.
+          Upload a room photo and save your first project!
+        </p>
+        <a class="primary-button" href="#visualizer">Create a Project</a>
+      </div>
+
+      <div
+        class="saved-projects-grid"
+        *ngIf="currentUser && savedProjects.length > 0"
+      >
+        <article
+          class="saved-project-card"
+          *ngFor="let project of savedProjects"
+        >
+
+          <div class="saved-project-image">
+            <img
+              [src]="project.paintedImage || project.imagePreview"
+              [alt]="project.projectName || 'Saved room project'"
+            />
+            <span class="saved-project-badge">✦ Saved</span>
+          </div>
+
+          <div class="saved-project-details">
+            <h3>{{ project.projectName || 'My Room Project' }}</h3>
+
+            <p *ngIf="project.createdAt">
+              {{ project.createdAt | date:'mediumDate' }}
+            </p>
+
+            <div class="saved-project-color">
+              <span
+                class="color-preview"
+                [style.background]="project.activeColor"
+              ></span>
+              <span>{{ project.activeColor }}</span>
+            </div>
+
+            <div
+              class="saved-project-color"
+              *ngIf="project.isDualTone"
+            >
+              <span
+                class="color-preview"
+                [style.background]="project.secondColor"
+              ></span>
+              <span>Second shade: {{ project.secondColor }}</span>
+            </div>
+
+            <div class="saved-project-actions">
+              <button
+                class="primary-button"
+                type="button"
+                (click)="selectSavedProject(project)"
+              >
+                Load
+              </button>
+
+              <button
+                class="secondary-button"
+                type="button"
+                (click)="deleteSavedProject(project._id)"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <a class="brand footer-brand" href="#">
+      <span class="brand-icon">✦</span>
+      <span>ColorNest</span>
+    </a>
+
+    <p>A little imagination can change a whole room.</p>
+    <span>Smart Wall Paint Visualizer</span>
+  </footer>
+
+</div>

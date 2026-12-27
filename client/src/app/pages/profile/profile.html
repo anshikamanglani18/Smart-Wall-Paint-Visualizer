@@ -1,0 +1,41 @@
+
+<div class="profile-container">
+
+  <div class="profile-header">
+    <h1>My Profile</h1>
+    <p>Manage your ColorNest account details</p>
+  </div>
+
+  <div class="profile-card">
+
+    <div class="profile-avatar">
+      {{ user.name ? user.name.charAt(0).toUpperCase() : 'U' }}
+    </div>
+
+    <h2>{{ user.name || 'User' }}</h2>
+    <span class="role-badge">
+      {{ user.role || 'user' }}
+    </span>
+
+    <div class="profile-details">
+
+      <div class="detail-item">
+        <label>Full Name</label>
+        <p>{{ user.name || 'Not available' }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Email Address</label>
+        <p>{{ user.email || 'Not available' }}</p>
+      </div>
+
+      <div class="detail-item">
+        <label>Account Type</label>
+        <p>{{ user.role || 'User' }}</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

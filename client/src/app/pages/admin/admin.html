@@ -1,0 +1,862 @@
+<div class="admin-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">✦</span>
+      <span>ColorNest</span>
+    </div>
+
+    <p class="menu-heading">MAIN MENU</p>
+
+    <nav>
+      <button
+        *ngFor="let item of menuItems"
+        [class.active]="activeTab === item.id"
+        (click)="changeTab(item.id)">
+        <span class="menu-icon">{{ item.icon }}</span>
+        {{ item.name }}
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <span>✦</span>
+      <div>
+        <strong>ColorNest Admin</strong>
+        <small>Management Panel</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div>
+        <h2>Admin Panel</h2>
+        <p>Manage your ColorNest application</p>
+      </div>
+
+      <div class="admin-profile">
+        <a href="/" class="view-website-button">
+          🌐 View Website
+        </a>
+
+        <span class="profile-icon">A</span>
+        <div>
+          <strong>Administrator</strong>
+          <small>Admin Dashboard</small>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD SECTION -->
+    <section *ngIf="activeTab === 'dashboard'">
+
+      <div class="welcome-section">
+        <div>
+          <h1>Welcome to ColorNest! ✨</h1>
+          <p>Manage your platform from one place.</p>
+        </div>
+        <span class="welcome-icon">✦</span>
+      </div>
+
+      <h2 class="section-heading">Dashboard Overview</h2>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon users-icon">♙</div>
+          <p>Total Users</p>
+          <h2>{{ loadingStats ? '...' : stats.totalUsers }}</h2>
+          <small>Registered users</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon projects-icon">▣</div>
+          <p>Saved Projects</p>
+          <h2>{{ loadingStats ? '...' : stats.totalProjects }}</h2>
+          <small>Projects saved by users</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon colors-icon">◉</div>
+          <p>Paint Colors</p>
+          <h2>{{ loadingStats ? '...' : stats.totalColors }}</h2>
+          <small>Available paint colors</small>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon patterns-icon">▧</div>
+          <p>Patterns</p>
+          <h2>{{ loadingStats ? '...' : stats.totalPatterns }}</h2>
+          <small>Available wall patterns</small>
+        </div>
+
+      </div>
+
+      <div *ngIf="statsError" class="error-message">
+        {{ statsError }}
+        <button (click)="loadDashboardStats()">Retry</button>
+      </div>
+
+      <div class="management-section">
+        <h2>Management Sections</h2>
+        <p>Select a section from the sidebar to manage your platform.</p>
+
+        <div class="management-grid">
+
+          <div class="management-card" (click)="changeTab('users')">
+            <span>♙</span>
+            <h3>User Management</h3>
+            <p>View and manage registered users.</p>
+          </div>
+
+          <div class="management-card" (click)="changeTab('projects')">
+            <span>▣</span>
+            <h3>Project Management</h3>
+            <p>View users' saved room designs.</p>
+          </div>
+
+          <div class="management-card" (click)="changeTab('colors')">
+            <span>◉</span>
+            <h3>Color Management</h3>
+            <p>Manage available paint colours.</p>
+          </div>
+
+          <div class="management-card" (click)="changeTab('patterns')">
+            <span>▧</span>
+            <h3>Pattern Management</h3>
+            <p>Manage decorative wall patterns.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- USERS MANAGEMENT -->
+    <section *ngIf="activeTab === 'users'" class="users-section">
+
+      <div class="users-header">
+        <div>
+          <h1>User Management</h1>
+          <p>View and manage all registered ColorNest users.</p>
+        </div>
+
+        <button class="back-button" (click)="changeTab('dashboard')">
+          ← Back to Dashboard
+        </button>
+      </div>
+
+      <div class="users-summary">
+        <div class="users-summary-icon">♙</div>
+        <div>
+          <p>Total Registered Users</p>
+          <h2>{{ loadingUsers ? '...' : users.length }}</h2>
+        </div>
+      </div>
+
+      <div class="users-toolbar">
+        <input
+          type="text"
+          placeholder="Search by name or email..."
+          [(ngModel)]="searchTerm"
+          class="users-search"
+        />
+
+        <button
+          class="refresh-button"
+          (click)="loadUsers()"
+          [disabled]="loadingUsers">
+          {{ loadingUsers ? 'Loading...' : '↻ Refresh' }}
+        </button>
+      </div>
+
+      <div *ngIf="loadingUsers" class="loading-message">
+        Loading registered users...
+      </div>
+
+      <div *ngIf="usersError" class="error-message">
+        {{ usersError }}
+        <button (click)="loadUsers()">Retry</button>
+      </div>
+
+      <div
+        class="users-table-container"
+        *ngIf="!loadingUsers && !usersError">
+
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email Address</th>
+              <th>Role</th>
+              <th>Registration Date</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let user of filteredUsers; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td><strong>{{ user.name }}</strong></td>
+              <td>{{ user.email }}</td>
+              <td>
+                <span
+                  class="role-badge"
+                  [class.admin-role]="user.role === 'admin'"
+                  [class.user-role]="user.role !== 'admin'">
+                  {{ user.role }}
+                </span>
+              </td>
+              <td>{{ user.createdAt | date:'dd MMM yyyy' }}</td>
+            </tr>
+
+            <tr *ngIf="filteredUsers.length === 0">
+              <td colspan="5" class="no-users">No users found.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAINT COLORS MANAGEMENT -->
+    <section *ngIf="activeTab === 'colors'" class="colors-section">
+
+      <div class="users-header">
+        <div>
+          <h1>Paint Color Management</h1>
+          <p>Add, update and manage available paint colors.</p>
+        </div>
+
+        <button class="back-button" (click)="changeTab('dashboard')">
+          ← Back to Dashboard
+        </button>
+      </div>
+
+      <!-- ADD / EDIT COLOR FORM -->
+      <div class="color-form-container">
+
+        <h2>{{ editingColorId ? 'Update Paint Color' : 'Add New Paint Color' }}</h2>
+
+        <form (ngSubmit)="saveColor()">
+
+          <div class="color-form-grid">
+
+            <div class="form-group">
+              <label>Color Name *</label>
+              <input
+                type="text"
+                name="name"
+                [(ngModel)]="colorForm.name"
+                placeholder="Example: Sage Serenity"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>HEX Code *</label>
+              <div class="hex-input-wrapper">
+                <input
+                  type="color"
+                  name="colorPicker"
+                  [(ngModel)]="colorForm.hexCode"
+                  aria-label="Choose color"
+                />
+                <input
+                  type="text"
+                  name="hexCode"
+                  [(ngModel)]="colorForm.hexCode"
+                  placeholder="#B8C8B0"
+                  pattern="^#[0-9A-Fa-f]{6}$"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Brand</label>
+              <input
+                type="text"
+                name="brand"
+                [(ngModel)]="colorForm.brand"
+                placeholder="ColorNest"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Available Finishes</label>
+              <input
+                type="text"
+                name="finishes"
+                [(ngModel)]="colorForm.finishes"
+                placeholder="Matte, Glossy"
+              />
+              <small>Separate multiple finishes with commas.</small>
+            </div>
+
+            <div class="form-group">
+              <label>Categories</label>
+              <input
+                type="text"
+                name="categories"
+                [(ngModel)]="colorForm.categories"
+                placeholder="Bedroom, Living Room"
+              />
+              <small>Separate multiple categories with commas.</small>
+            </div>
+
+            <div class="form-group">
+              <label>Description</label>
+              <input
+                type="text"
+                name="description"
+                [(ngModel)]="colorForm.description"
+                placeholder="Describe this paint color"
+              />
+            </div>
+
+          </div>
+
+          <div class="color-status-field">
+            <label>
+              <input
+                type="checkbox"
+                name="isActive"
+                [(ngModel)]="colorForm.isActive"
+              />
+              Active Color
+            </label>
+          </div>
+
+          <div
+            class="color-preview"
+            [style.backgroundColor]="colorForm.hexCode">
+          </div>
+
+          <p class="preview-caption">Selected color preview</p>
+
+          <div *ngIf="colorsError" class="error-message">
+            {{ colorsError }}
+          </div>
+
+          <div *ngIf="colorMessage" class="success-message">
+            {{ colorMessage }}
+          </div>
+
+          <div class="color-form-actions">
+            <button
+              type="submit"
+              class="save-color-button"
+              [disabled]="savingColor">
+              {{
+                savingColor
+                  ? 'Saving...'
+                  : editingColorId
+                    ? 'Update Color'
+                    : 'Add Color'
+              }}
+            </button>
+
+            <button
+              type="button"
+              class="reset-color-button"
+              (click)="resetColorForm()">
+              {{ editingColorId ? 'Cancel Edit' : 'Reset Form' }}
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- SAVED COLORS -->
+      <div class="saved-colors-container">
+
+        <div class="saved-colors-header">
+          <div>
+            <h2>Available Paint Colors</h2>
+            <p>All paint colors stored in your database.</p>
+          </div>
+
+          <button
+            class="refresh-button"
+            (click)="loadColors()"
+            [disabled]="loadingColors">
+            {{ loadingColors ? 'Loading...' : '↻ Refresh' }}
+          </button>
+        </div>
+
+        <div *ngIf="loadingColors" class="loading-message">
+          Loading paint colors...
+        </div>
+
+        <div *ngIf="colorsError && !loadingColors" class="error-message">
+          {{ colorsError }}
+          <button (click)="loadColors()">Retry</button>
+        </div>
+
+        <div
+          class="color-cards-grid"
+          *ngIf="!loadingColors && !colorsError && colors.length > 0">
+
+          <div class="paint-color-card" *ngFor="let color of colors">
+
+            <div
+              class="paint-color-swatch"
+              [style.backgroundColor]="color.hexCode">
+            </div>
+
+            <div class="paint-color-details">
+
+              <div class="paint-color-title">
+                <h3>{{ color.name }}</h3>
+
+                <span
+                  class="color-status-badge"
+                  [class.inactive-color]="!color.isActive">
+                  {{ color.isActive ? 'Active' : 'Inactive' }}
+                </span>
+              </div>
+
+              <p class="color-hex">{{ color.hexCode }}</p>
+              <p><strong>Brand:</strong> {{ color.brand || 'ColorNest' }}</p>
+
+              <p>
+                <strong>Finishes:</strong>
+                {{ color.finishes?.join(', ') || 'Not specified' }}
+              </p>
+
+              <p>
+                <strong>Categories:</strong>
+                {{ color.categories?.join(', ') || 'Not specified' }}
+              </p>
+
+              <p *ngIf="color.description">
+                {{ color.description }}
+              </p>
+
+              <div class="paint-color-actions">
+                <button
+                  class="edit-color-button"
+                  (click)="editColor(color)">
+                  Edit
+                </button>
+
+                <button
+                  class="delete-color-button"
+                  (click)="deleteColor(color._id)">
+                  Delete
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div
+          *ngIf="!loadingColors && !colorsError && colors.length === 0"
+          class="no-colors-message">
+          <span>◉</span>
+          <h3>No Paint Colors Added Yet</h3>
+          <p>Use the form above to add your first paint color.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SAVED PROJECTS MANAGEMENT -->
+    <section *ngIf="activeTab === 'projects'" class="projects-section">
+
+      <div class="users-header">
+        <div>
+          <h1>Saved Projects Management</h1>
+          <p>View and manage room designs saved by ColorNest users.</p>
+        </div>
+
+        <button class="back-button" (click)="changeTab('dashboard')">
+          ← Back to Dashboard
+        </button>
+      </div>
+
+      <!-- PROJECT SUMMARY -->
+      <div class="users-summary">
+        <div class="users-summary-icon">▣</div>
+        <div>
+          <p>Total Saved Projects</p>
+          <h2>{{ loadingProjects ? '...' : projects.length }}</h2>
+        </div>
+      </div>
+
+      <!-- PROJECT TOOLBAR -->
+      <div class="users-toolbar">
+        <div>
+          <h2>All Saved Room Designs</h2>
+          <p>Projects saved by registered users.</p>
+        </div>
+
+        <button
+          class="refresh-button"
+          (click)="loadProjects()"
+          [disabled]="loadingProjects">
+          {{ loadingProjects ? 'Loading...' : '↻ Refresh' }}
+        </button>
+      </div>
+
+      <!-- LOADING -->
+      <div *ngIf="loadingProjects" class="loading-message">
+        Loading saved projects...
+      </div>
+
+      <!-- ERROR -->
+      <div *ngIf="projectsError && !loadingProjects" class="error-message">
+        {{ projectsError }}
+        <button (click)="loadProjects()">Retry</button>
+      </div>
+
+      <!-- SUCCESS MESSAGE -->
+      <div *ngIf="projectsMessage" class="success-message">
+        {{ projectsMessage }}
+      </div>
+
+      <!-- PROJECT CARDS -->
+      <div
+        class="project-cards-grid"
+        *ngIf="!loadingProjects && !projectsError && projects.length > 0">
+
+        <div class="project-card" *ngFor="let project of projects">
+
+          <!-- PROJECT IMAGE -->
+          <div class="project-image-wrapper">
+
+            <img
+              [src]="project.paintedImage || project.imagePreview"
+              [alt]="project.projectName || 'Saved room project'"
+              class="project-image"
+            />
+
+            <span class="project-status">
+              {{ project.wallSelected ? 'Wall Selected' : 'Saved Project' }}
+            </span>
+
+          </div>
+
+          <!-- PROJECT DETAILS -->
+          <div class="project-details">
+
+            <h3>{{ project.projectName || 'My Room Project' }}</h3>
+
+            <div class="project-user-info">
+              <p>
+                <strong>👤 User:</strong>
+                {{ project.user?.name || 'Unknown User' }}
+              </p>
+
+              <p>
+                <strong>✉ Email:</strong>
+                {{ project.user?.email || 'Not available' }}
+              </p>
+            </div>
+
+            <div class="project-color-info">
+              <span
+                class="project-color-swatch"
+                [style.backgroundColor]="project.activeColor">
+              </span>
+
+              <div>
+                <strong>Selected Paint Color</strong>
+                <p>{{ project.activeColor }}</p>
+              </div>
+            </div>
+
+            <div class="project-extra-details">
+              <p>
+                <strong>Opacity:</strong>
+                {{ (project.opacity * 100) | number:'1.0-0' }}%
+              </p>
+
+              <p>
+                <strong>Created:</strong>
+                {{ project.createdAt | date:'dd MMM yyyy, hh:mm a' }}
+              </p>
+            </div>
+
+            <button
+              class="delete-color-button project-delete-button"
+              (click)="deleteProject(project._id)">
+              Delete Project
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div
+        *ngIf="!loadingProjects && !projectsError && projects.length === 0"
+        class="no-colors-message">
+
+        <span>▣</span>
+        <h3>No Saved Projects Found</h3>
+        <p>When users save their room designs, they will appear here.</p>
+
+      </div>
+
+    </section>
+
+    <!-- PATTERNS MANAGEMENT -->
+    <section *ngIf="activeTab === 'patterns'" class="colors-section">
+
+      <div class="users-header">
+        <div>
+          <h1>Pattern Management</h1>
+          <p>Add, update and manage decorative wall patterns.</p>
+        </div>
+
+        <button class="back-button" (click)="changeTab('dashboard')">
+          ← Back to Dashboard
+        </button>
+      </div>
+
+      <!-- ADD / EDIT PATTERN FORM -->
+      <div class="color-form-container">
+
+        <h2>
+          {{ editingPatternId ? 'Update Pattern' : 'Add New Pattern' }}
+        </h2>
+
+        <form (ngSubmit)="savePattern()">
+
+          <div class="color-form-grid">
+
+            <div class="form-group">
+              <label>Pattern Name *</label>
+              <input
+                type="text"
+                name="patternName"
+                [(ngModel)]="patternForm.name"
+                placeholder="Example: Floral Elegance"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>Pattern Image URL *</label>
+              <input
+                type="url"
+                name="imageUrl"
+                [(ngModel)]="patternForm.imageUrl"
+                placeholder="Paste direct image URL"
+                required
+              />
+              <small>Enter a publicly accessible image URL.</small>
+            </div>
+
+            <div class="form-group">
+              <label>Pattern Category *</label>
+              <select
+                name="category"
+                [(ngModel)]="patternForm.category"
+                required>
+                <option value="">Select Category</option>
+                <option value="Geometric">Geometric</option>
+                <option value="Floral">Floral</option>
+                <option value="Abstract">Abstract</option>
+                <option value="Nature">Nature</option>
+                <option value="Modern">Modern</option>
+                <option value="Traditional">Traditional</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Description</label>
+              <input
+                type="text"
+                name="patternDescription"
+                [(ngModel)]="patternForm.description"
+                placeholder="Describe this wall pattern"
+              />
+            </div>
+
+          </div>
+
+          <!-- IMAGE PREVIEW -->
+          <div
+            class="pattern-preview-container"
+            *ngIf="patternForm.imageUrl">
+
+            <label>Pattern Image Preview</label>
+
+            <img
+              [src]="patternForm.imageUrl"
+              alt="Pattern preview"
+              class="pattern-image-preview"
+            />
+
+          </div>
+
+          <!-- ACTIVE STATUS -->
+          <div class="color-status-field">
+            <label>
+              <input
+                type="checkbox"
+                name="patternIsActive"
+                [(ngModel)]="patternForm.isActive"
+              />
+              Active Pattern
+            </label>
+          </div>
+
+          <div *ngIf="patternsError" class="error-message">
+            {{ patternsError }}
+          </div>
+
+          <div *ngIf="patternMessage" class="success-message">
+            {{ patternMessage }}
+          </div>
+
+          <div class="color-form-actions">
+
+            <button
+              type="submit"
+              class="save-color-button"
+              [disabled]="savingPattern">
+
+              {{
+                savingPattern
+                  ? 'Saving...'
+                  : editingPatternId
+                    ? 'Update Pattern'
+                    : 'Add Pattern'
+              }}
+
+            </button>
+
+            <button
+              type="button"
+              class="reset-color-button"
+              (click)="resetPatternForm()">
+
+              {{ editingPatternId ? 'Cancel Edit' : 'Reset Form' }}
+
+            </button>
+
+          </div>
+
+        </form>
+      </div>
+
+      <!-- SAVED PATTERNS -->
+      <div class="saved-colors-container">
+
+        <div class="saved-colors-header">
+          <div>
+            <h2>Available Wall Patterns</h2>
+            <p>All patterns stored in your database.</p>
+          </div>
+
+          <button
+            class="refresh-button"
+            (click)="loadPatterns()"
+            [disabled]="loadingPatterns">
+
+            {{ loadingPatterns ? 'Loading...' : '↻ Refresh' }}
+
+          </button>
+        </div>
+
+        <div *ngIf="loadingPatterns" class="loading-message">
+          Loading wall patterns...
+        </div>
+
+        <div
+          *ngIf="patternsError && !loadingPatterns"
+          class="error-message">
+
+          {{ patternsError }}
+
+          <button (click)="loadPatterns()">Retry</button>
+
+        </div>
+
+        <!-- PATTERN CARDS -->
+        <div
+          class="pattern-cards-grid"
+          *ngIf="!loadingPatterns && !patternsError && patterns.length > 0">
+
+          <div
+            class="pattern-card"
+            *ngFor="let pattern of patterns">
+
+            <img
+              [src]="pattern.imageUrl"
+              [alt]="pattern.name"
+              class="pattern-card-image"
+            />
+
+            <div class="paint-color-details">
+
+              <div class="paint-color-title">
+                <h3>{{ pattern.name }}</h3>
+
+                <span
+                  class="color-status-badge"
+                  [class.inactive-color]="!pattern.isActive">
+
+                  {{ pattern.isActive ? 'Active' : 'Inactive' }}
+
+                </span>
+              </div>
+
+              <p>
+                <strong>Category:</strong>
+                {{ pattern.category }}
+              </p>
+
+              <p *ngIf="pattern.description">
+                {{ pattern.description }}
+              </p>
+
+              <div class="paint-color-actions">
+
+                <button
+                  class="edit-color-button"
+                  (click)="editPattern(pattern)">
+
+                  Edit
+
+                </button>
+
+                <button
+                  class="delete-color-button"
+                  (click)="deletePattern(pattern._id)">
+
+                  Delete
+
+                </button>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div
+          *ngIf="!loadingPatterns && !patternsError && patterns.length === 0"
+          class="no-colors-message">
+
+          <span>▧</span>
+          <h3>No Patterns Added Yet</h3>
+          <p>Use the form above to add your first wall pattern.</p>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>

@@ -1,0 +1,17 @@
+node_modules/
+client/node_modules/
+server/node_modules/
+.env
+.env.*
+!.env.example
+dist/
+.angular/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+
+server/*-backup.js
+client-git-backup/
+
+**/*-backup.js

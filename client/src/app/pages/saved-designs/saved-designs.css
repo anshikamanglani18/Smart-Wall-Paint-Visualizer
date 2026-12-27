@@ -1,0 +1,121 @@
+
+.saved-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  color: #263d32;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+  gap: 15px;
+}
+
+.page-header h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #777;
+}
+
+.back-btn {
+  background: #263d32;
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.back-btn:hover {
+  background: #3d604d;
+}
+
+.design-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.design-card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+}
+
+.design-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.design-info {
+  padding: 20px;
+}
+
+.design-info h3 {
+  margin-bottom: 15px;
+}
+
+.design-info p {
+  color: #666;
+  margin: 10px 0;
+}
+
+.color-box {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.delete-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 11px;
+  border: none;
+  border-radius: 7px;
+  background: #c94b4b;
+  color: white;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #a83232;
+}
+
+.message,
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #777;
+}
+
+.empty-state h2 {
+  color: #263d32;
+  margin-bottom: 12px;
+}
+
+.empty-state .back-btn {
+  margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .page-header h1 {
+    font-size: 25px;
+  }
+}
