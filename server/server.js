@@ -23,17 +23,17 @@ const patternRoutes = require("./routes/patternRoutes");
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// TRUST PROXY
-// Enable only when deployed behind a trusted proxy.
-// app.set("trust proxy", 1);
+// TRUST RENDER PROXY
+app.set("trust proxy", 1);
 
 // SECURITY HEADERS
 app.use(helmet());
 
 // CORS CONFIGURATION
 const allowedOrigins = [
-  "http://localhost:4200"
-];
+  "http://localhost:4200",
+  process.env.CLIENT_URL
+].filter(Boolean);
 
 app.use(
   cors({
@@ -117,11 +117,11 @@ app.use((error, req, res, next) => {
 async function startServer() {
   try {
     if (!process.env.MONGODB_URI) {
-      throw new Error("MONGODB_URI is missing in .env");
+      throw new Error("MONGODB_URI is missing");
     }
 
     if (!process.env.JWT_SECRET) {
-      throw new Error("JWT_SECRET is missing in .env");
+      throw new Error("JWT_SECRET is missing");
     }
 
     await mongoose.connect(process.env.MONGODB_URI, {
@@ -131,12 +131,12 @@ async function startServer() {
     console.log("MongoDB connected successfully");
 
     app.listen(PORT, () => {
-      console.log(`Server running at http://localhost:${PORT}`);
+      console.log(`ColorNest server running on port ${PORT}`);
     });
 
   } catch (error) {
     console.error("Server startup failed:", error.message);
-    process.exitCode = 1;
+    process.exit(1);
   }
 }
 
